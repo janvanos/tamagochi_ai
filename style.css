@@ -1,0 +1,127 @@
+/* GLU-kleuren */
+:root {
+  --blauw: #67C1FF;
+  --paars: #B180DA;
+  --geel: #FCE61A;
+  --grijs: #A0A2A5;
+  --groen: #38DDA1;
+  --tekst: #1d1d1f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--tekst);
+  background: #f4f6f8;
+}
+
+header { text-align: center; padding: 24px 16px 8px; }
+header h1 { margin: 0; font-size: 2rem; }
+header p { margin: 6px 0 0; color: #555; }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 16px auto 32px;
+  padding: 0 16px;
+}
+
+.kaart {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Het huisdier ---------- */
+.huisdier { display: flex; flex-direction: column; align-items: center; }
+
+.ballon {
+  position: relative;
+  min-height: 64px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--geel);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.ballon::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  margin-left: -12px;
+  border: 12px solid transparent;
+  border-top-color: var(--geel);
+  border-bottom: 0;
+}
+.ballon.denkt { color: #666; font-style: italic; }
+
+#pip { width: 230px; height: 230px; margin-top: 10px; overflow: visible; }
+#pip .body, #pip .oor { fill: var(--blauw); }
+#pip .buik { fill: #d8efff; }
+#pip .ogen ellipse { fill: var(--tekst); }
+#pip .glans { fill: white; }
+#pip .wang { fill: var(--paars); opacity: 0.5; }
+#pip #mond { fill: none; stroke: var(--tekst); stroke-width: 4; stroke-linecap: round; }
+#pip .schaduw { fill: rgba(0, 0, 0, 0.08); }
+
+#pip .lijf { transform-origin: 100px 176px; animation: ademen 3s ease-in-out infinite; }
+#pip.verdrietig .body, #pip.verdrietig .oor { fill: #8fb3cc; }
+#pip.vies .body, #pip.vies .oor { fill: #9fa77a; }
+
+/* korte animaties bij een actie */
+#pip.eet .lijf { animation: kauwen 0.25s ease-in-out 4; }
+#pip.speelt .lijf { animation: springen 0.45s ease-out 3; }
+#pip.poetst .lijf { animation: schudden 0.15s ease-in-out 6; }
+#pip.weigert .lijf { animation: neeschudden 0.3s ease-in-out 2; }
+
+@keyframes ademen { 50% { transform: scale(1.02, 0.98); } }
+@keyframes kauwen { 50% { transform: scale(1.05, 0.95); } }
+@keyframes springen { 40% { transform: translateY(-40px) scale(0.95, 1.05); } 80% { transform: translateY(0) scale(1.06, 0.94); } }
+@keyframes schudden { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes neeschudden { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+#effect text { font-size: 28px; animation: omhoog 1.2s ease-out forwards; }
+@keyframes omhoog { to { transform: translateY(-50px); opacity: 0; } }
+
+.meters { width: 100%; margin-top: 8px; }
+.meter { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 10px; margin: 8px 0; }
+
+.balk { height: 14px; border-radius: 7px; background: #e9ecef; overflow: hidden; }
+.balk div { height: 100%; width: 50%; border-radius: 7px; background: var(--groen); transition: width 0.4s, background 0.4s; }
+.balk div.laag { background: #ff7a7a; }
+
+/* ---------- De camera ---------- */
+.camera { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+#webcam canvas { width: 100%; max-width: 300px; border-radius: 12px; margin-top: 12px; }
+
+.label { font-size: 1.2rem; margin: 14px 0 6px; }
+.zeker { width: 100%; max-width: 300px; }
+.zeker div { width: 0; background: var(--paars); transition: width 0.1s; }
+
+button {
+  font: inherit;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--tekst);
+  color: white;
+  cursor: pointer;
+}
+button:hover { opacity: 0.85; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+details { margin-top: 18px; width: 100%; }
+summary { cursor: pointer; color: #555; }
+.knoppen { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.knoppen button { background: var(--blauw); color: var(--tekst); }
+
+.klein { font-size: 0.85rem; color: #666; }
+.ai-info { margin-top: auto; padding-top: 16px; }

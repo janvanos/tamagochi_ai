@@ -1,0 +1,1 @@
+Zet hier je Teachable Machine-model: model.json, metadata.json en weights.bin.
